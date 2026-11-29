@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: rustup toolchain install 1.100.0 --profile minimal --component rustfmt,clippy && rustup default 1.100.0
+      - name: Format
+        run: cargo fmt --check
+      - name: Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Tests
+        run: cargo test --locked
+      - name: Dependency licenses
+        run: python3 scripts/license_audit.py --strict
+      - name: Name guard
+        run: |
+          python3 scripts/test_name_guard.py
+          python3 scripts/name_guard.py
+      - name: DCO check tests
+        run: python3 scripts/test_dco_check.py
+      - name: Crash recovery
+        run: |
+          cargo build --release --locked
+          python3 bench/crash_test.py --binary target/release/antares-core --rounds 2
+          python3 bench/crash_test.py --binary target/release/antares-core --rounds 2 --fsync
+          python3 bench/crash_test.py --binary target/release/antares-core --rounds 2 --store sqlite
+          python3 bench/crash_test.py --binary target/release/antares-core --rounds 2 --store sqlite --fsync
+          python3 bench/sync_evidence.py --binary target/release/antares-core --writes 50

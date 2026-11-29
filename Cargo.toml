@@ -1,0 +1,37 @@
+[package]
+name = "antares-core"
+version = "0.1.0"
+edition = "2024"
+authors = ["Scientix.ai Inc"]
+rust-version = "1.96"
+description = "An NGSI-LD context broker (ETSI GS CIM 009) in Rust"
+license = "Apache-2.0"
+repository = "https://github.com/antares-intelligence-org/antares-core"
+keywords = ["ngsi-ld", "context-broker", "json-ld", "fiware"]
+categories = ["web-programming::http-server"]
+publish = false
+
+[dependencies]
+mimalloc = { version = "0.1", default-features = false }
+lz4_flex = { version = "0.11", default-features = false, features = ["safe-encode", "safe-decode", "std"] }
+rusqlite = { version = "0.43", features = ["bundled", "functions", "hooks"] }
+anyhow = "1.0.104"
+axum = "0.8"
+chrono = { version = "0.4.45", features = ["serde"] }
+geo = "0.31"
+geojson = "0.24"
+hex = "0.4.3"
+iri-rs = { version = "4", features = ["static"] }
+jsonld = { version = "=0.27.1", features = ["serde-json"] }
+ngsi-ld = { version = "2.1.0", default-features = false }
+regex = "1.13.2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots", "json"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1.54.1", features = ["full"] }
+tower = { version = "0.5.3", default-features = false, features = ["util"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+uuid = { version = "1.29.3", features = ["v4"] }

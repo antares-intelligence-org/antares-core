@@ -1,0 +1,3 @@
+# Files allowed to contain the retired product name, each as '<path> <count>' with the exact number
+# of matching lines. Empty on purpose: ADR 0039 allows no exception, and adding one needs Bo's
+# explicit permission. scripts/name_guard.py fails on any match not listed here.

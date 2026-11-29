@@ -1,0 +1,59 @@
+Antares Core
+Copyright 2026 Scientix.ai Inc
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party material:
+
+1. NGSI-LD core @context (contexts/ngsi-ld-core-context-v1.9.jsonld)
+   Copyright 2019 ETSI. Licensed under the BSD 3-Clause License.
+   Source: https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.9.jsonld
+   The context document is compiled into the antares-core executable. The full license
+   text is in contexts/README.md, which must accompany binary distributions.
+   The previous version, conformance/fixtures/etsi-contexts/ngsi-ld-core-context-v1.8.jsonld
+   (Source: https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld, same
+   copyright and license), is a test fixture only, copied unmodified.
+
+2. W3C data-integrity context (contexts/w3c-data-integrity-v2.jsonld)
+   This software includes material copied from the W3C Verifiable Credential Data
+   Integrity 1.0 context, https://w3id.org/security/data-integrity/v2.
+   Copyright (c) 2025 World Wide Web Consortium.
+   https://www.w3.org/copyright/software-license-2023/
+   Unmodified. Compiled into the antares-core executable. The full license notice is in
+   contexts/README.md, which must accompany binary distributions.
+
+3. compare/docker-compose.scorpio.yml is adapted from
+   compose-files/docker-compose-java-aaio.yml of ScorpioBroker
+   (https://github.com/ScorpioBroker/ScorpioBroker), Copyright (c) 2021, NEC,
+   licensed under the BSD 3-Clause License. No Scorpio source code is included in
+   Antares Core; Scorpio is used as an external reference broker at test time only.
+
+4. The binary statically links mimalloc (https://github.com/microsoft/mimalloc),
+   Copyright (c) 2018-2025 Microsoft Corporation, Daan Leijen, MIT License, through
+   the mimalloc and libmimalloc-sys crates.
+
+5. The binary includes SQLite (https://sqlite.org), compiled from the amalgamation
+   bundled with the libsqlite3-sys crate (MIT). SQLite is in the public domain.
+
+6. docs/ and conformance/triage.json contain test case names, tags, and excerpts of
+   failure messages (which quote test data) produced by the ETSI NGSI-LD API
+   conformance test suite (https://forge.etsi.org/rep/cim/ngsi-ld-test-suite),
+   Copyright 2021 ETSI, licensed under the BSD 3-Clause License; the license text is
+   in conformance/ETSI-LICENSE.txt. conformance/fixtures/etsi-contexts/
+   contains two JSON-LD @context files from the same suite, copied unmodified, and
+   two broker responses to one of its tests (see the README there), under the same
+   license. The suite itself is not included; it is fetched at test time by
+   conformance/run_etsi.sh.
+
+7. The binary statically links ring (https://github.com/briansmith/ring), including its
+   C and assembly code, part of which was sourced from BoringSSL, through the ring
+   crate (Apache-2.0 AND ISC, with code from once_cell under MIT or Apache-2.0); its
+   license files are reproduced in THIRD-PARTY-LICENSES.txt.
+
+THIRD-PARTY-LICENSES.txt is not part of this source repository, which contains no
+dependency source code. Every binary release archive carries it, beside LICENSE,
+NOTICE and contexts/README.md, with the license and notice files of every crate
+linked into the antares-core executable.
+Rust crate dependencies are used under their own licenses (all permissive:
+MIT, Apache-2.0, BSD, ISC, Zlib, Unicode-3.0, 0BSD, BSL-1.0; see
+docs/LICENSING.md for the audit and how to regenerate it).

@@ -1,0 +1,11 @@
+{
+  "@context": {
+    "atest": "https://example.org/antares-test/",
+    "Vehicle": "atest:Vehicle",
+    "Garage": "atest:Garage",
+    "speed": "atest:speed",
+    "brandName": "atest:brandName",
+    "parkedIn": "atest:parkedIn",
+    "fuelLevel": "atest:fuelLevel"
+  }
+}

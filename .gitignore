@@ -1,0 +1,8 @@
+/target
+/compare/results/
+/compare/__pycache__/
+*.jsonl
+*.compacting
+.DS_Store
+/bench/results/
+__pycache__/

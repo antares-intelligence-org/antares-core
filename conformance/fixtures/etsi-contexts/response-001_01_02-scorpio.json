@@ -1,0 +1,25 @@
+{
+  "id": "urn:ngsi-ld:Building:9503158303479244",
+  "type": "Building",
+  "airQualityLevel": {
+    "type": "Property",
+    "value": 4,
+    "observedAt": "2020-09-09T16:40:00.000Z",
+    "unitCode": "C62"
+  },
+  "almostFull": {
+    "type": "Property",
+    "value": false
+  },
+  "name": {
+    "type": "Property",
+    "value": "Eiffel Tower"
+  },
+  "subCategory": {
+    "type": "Property",
+    "value": "tourism"
+  },
+  "@context": [
+    "https://forge.etsi.org/rep/cim/ngsi-ld-test-suite/-/raw/develop/resources/jsonld-contexts/ngsi-ld-test-suite-compound.jsonld"
+  ]
+}
